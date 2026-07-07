@@ -61,6 +61,8 @@ class DAO():
                       and r.avg_rating <= %s
                       and n1.date_of_birth is not null
                       and n2.date_of_birth is not null
+                      and n1.date_of_birth <= CURDATE()
+                      and n2.date_of_birth <= CURDATE()
                       and m.worlwide_gross_income like '$%'
                       and rm1.name_id < rm2.name_id
                     group by rm1.name_id, rm2.name_id"""

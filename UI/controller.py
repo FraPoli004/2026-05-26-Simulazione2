@@ -26,6 +26,9 @@ class Controller:
             self._view.update_page()
             return
 
+        vmin = float(vmin)
+        vmax = float(vmax)
+
         if vmin > vmax:
             self._view.txt_result.controls.clear()
             self._view.txt_result.controls.append(
@@ -48,7 +51,7 @@ class Controller:
         num, magg, nodi = self._model.get_componente_max()
 
         self._view.txt_result.controls.append(ft.Text(f"le componenti connesse presenti in questo grafo sono {num}"))
-        self._view.txt_result.controls.append(ft.Text(f"la componente connessa maggiore è lunga {len(magg)} ed è composta dai eguenti nodi:"))
+        self._view.txt_result.controls.append(ft.Text(f"la componente connessa maggiore è lunga {len(magg)} ed è composta dai seguenti nodi:"))
         for n in nodi:
             self._view.txt_result.controls.append(ft.Text(f"{n}"))
 

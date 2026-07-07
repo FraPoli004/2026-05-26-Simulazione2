@@ -80,7 +80,7 @@ class Model:
         for s in self._grafo.neighbors(ultimo):  # <------- neighbors(ultimo) se NON orientato
             if s in parziale:
                 continue
-            ok_nodo = s.dataNascita < ultimo.dataNascita  # <------- FILTRO SUI NODI ( > cresc / < decr )
+            ok_nodo = s.dataNascita > ultimo.dataNascita  # <------- FILTRO SUI NODI ( > cresc / < decr )
             if ok_nodo:  # <------- tieni in AND SOLO i filtri richiesti
                 ammissibili.append(s)
         return ammissibili

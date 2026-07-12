@@ -34,7 +34,8 @@ class DAO():
                     from ratings r ,movie m ,role_mapping rm ,names n 
                     where r.movie_id = m.id and  m.id = rm.movie_id and rm.name_id = n.id
                     and r.avg_rating between %s and %s
-                    and n.date_of_birth is not null"""
+                    and n.date_of_birth is not null
+                    and n.date_of_birth <= CURDATE() """
         cursor.execute(query, (vmin,vmax))
 
         for row in cursor:
@@ -50,7 +51,8 @@ class DAO():
         result = []
 
         cursor = conn.cursor(dictionary=True)
-        query = """select rm1.name_id as nodo1, rm2.name_id as nodo2, SUM(CAST(REGEXP_REPLACE(m.worlwide_gross_income,'[^0-9]','') AS SIGNED)) as peso
+        query = """select rm1.name_id as nodo1, rm2.name_id as nodo2,
+                    SUM(CAST(REGEXP_REPLACE(m.worlwide_gross_income,'[^0-9]','') AS UNSIGNED)) as peso
                     from role_mapping rm1, role_mapping rm2, ratings r, movie m, names n1, names n2
                     where r.movie_id = m.id
                       and m.id = rm1.movie_id

@@ -50,7 +50,7 @@ class DAO():
         result = []
 
         cursor = conn.cursor(dictionary=True)
-        query = """select rm1.name_id as nodo1, rm2.name_id as nodo2, sum(cast(replace(replace(m.worlwide_gross_income, '$', ''), ',', '') as unsigned)) as peso
+        query = """select rm1.name_id as nodo1, rm2.name_id as nodo2, SUM(CAST(REGEXP_REPLACE(m.worlwide_gross_income,'[^0-9]','') AS SIGNED)) as peso
                     from role_mapping rm1, role_mapping rm2, ratings r, movie m, names n1, names n2
                     where r.movie_id = m.id
                       and m.id = rm1.movie_id

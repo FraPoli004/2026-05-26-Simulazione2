@@ -49,8 +49,6 @@ class Controller:
         for n in maggiore:
             self._view.txt_result.controls.append(ft.Text(f"{n}"))
 
-        self._view.txt_result.controls.append(ft.Text(f"Grafo correttamente creato."))
-
         self._view.update_page()
 
     def handleCammino(self, e):

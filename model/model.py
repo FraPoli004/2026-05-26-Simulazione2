@@ -42,3 +42,15 @@ class Model:
             n2 = self._idMap.get(e[1])
             if n1 is not None and n2 is not None:
                 self._grafo.add_edge(n1, n2, weight=e[2])
+
+    def get_top5_archi(self):  # 5 archi di peso maggiore
+        archi = []
+        for u, v, data in self._grafo.edges(data=True):
+            archi.append((u, v, data["weight"]))
+        archi.sort(key=lambda x: x[2], reverse=True)  # decrescente per peso
+        return archi[:5]
+
+    def get_componente_max(self):  # componente più grande + suoi nodi per grado
+        componenti = list(nx.connected_components(self._grafo))  # DiGraph -> nx.weakly_connected_components
+        piu_grande = max(componenti, key=len)  # set di nodi
+        return len(componenti), piu_grande

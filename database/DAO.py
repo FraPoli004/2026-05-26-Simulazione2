@@ -27,7 +27,7 @@ class DAO():
         conn = DBConnect.get_connection()
         result = []
         cursor = conn.cursor(dictionary=True)
-        query = """select distinct n.id, n.name, n.height, n.date_of_birth, n.known_for_movies, count(*)
+        query = """select distinct n.id, n.name, n.height, n.date_of_birth, n.known_for_movies
                     from names n, role_mapping rm, movie m, ratings r 
                     where n.id = rm.name_id and rm.movie_id = m.id and m.id = r.movie_id 
                     and n.date_of_birth is not null

@@ -52,5 +52,21 @@ class Controller:
         self._view.update_page()
 
     def handleCammino(self, e):
-        pass
+        cammino, lunghezza = self._model.cammino_ottimo_libero()
+        if cammino is None or lunghezza is None:
+            self._view.txt_result.controls.clear()
+            self._view.txt_result.controls.append(
+                ft.Text(f"Nessun cammino trovato", color="red"))
+            self._view.update_page()
+            return
+
+        self._view.txt_result.controls.clear()
+        self._view.txt_result.controls.append(ft.Text(f"Cammino trovato! il cammino di lunghezza maggiore è lungo {lunghezza} nodi, ecco da quali è composto:"))
+        for n in cammino:
+            self._view.txt_result.controls.append(
+                ft.Text(f"{n}"))
+
+
+        self._view.update_page()
+
 

@@ -1,3 +1,5 @@
+import copy
+
 import networkx as nx
 
 from database.DAO import DAO
@@ -54,3 +56,31 @@ class Model:
         componenti = list(nx.connected_components(self._grafo))  # DiGraph -> nx.weakly_connected_components
         piu_grande = max(componenti, key=len)  # set di nodi
         return len(componenti), piu_grande
+
+    def cammino_ottimo_libero(self):
+        self._cammino_ottimo = []
+        self._punteggio_ottimo = 0  # <------- float("inf") se MINIMIZZI
+        for nodo in self._grafo.nodes():
+            self._calcola_cammino_ricorsivo([nodo])
+        return self._cammino_ottimo, self._punteggio_ottimo
+
+    def _calcola_cammino_ricorsivo(self, parziale):
+        if len(parziale) > self._punteggio_ottimo:  # <------- < se MINIMIZZI
+            self._punteggio_ottimo = len(parziale)
+            self._cammino_ottimo = copy.deepcopy(parziale)  # <------- deepcopy: NON togliere
+        for succ in self._calcola_successivi(parziale):
+            parziale.append(succ)
+            self._calcola_cammino_ricorsivo(parziale)
+            parziale.pop()
+
+    def _calcola_successivi(self, parziale):  # <------- CALCOLA SUCCESSIVI
+        ultimo = parziale[-1]
+        ammissibili = []
+        for s in self._grafo.neighbors(ultimo):  # <------- neighbors(ultimo) se NON orientato
+            if s in parziale:
+                continue
+            ok_nodo = s.date_of_birth > ultimo.date_of_birth  # <------- FILTRO SUI NODI ( > cresc / < decr )
+
+            if ok_nodo:  # <------- tieni in AND SOLO i filtri richiesti
+                ammissibili.append(s)
+        return ammissibili

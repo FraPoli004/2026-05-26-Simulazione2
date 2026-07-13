@@ -61,6 +61,8 @@ class DAO():
                     and n1.date_of_birth <= CURDATE()
                     and n2.date_of_birth <= CURDATE()         
                     and r.avg_rating between %s and %s
+                    and m1.worlwide_gross_income like '$%'
+                    and m2.worlwide_gross_income like '$%'
                     and rm1.category in ('actor','actress') and rm2.category in ('actor','actress')
                     group by rm1.name_id, rm2.name_id"""
         cursor.execute(query, (rmin,rmax))
